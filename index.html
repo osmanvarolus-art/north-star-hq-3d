@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Star HQ 3D — 4-Tier Gated Agent Office</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1322' stroke='%23f59e0b' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f59e0b'%3ENS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="viewport" aria-label="North Star HQ 3D Interactive Office Canvas"></main>
+
+  <!-- Top slim HUD bar -->
+  <header class="hud-top">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">NS</div>
+      <div class="brand-title">
+        <strong>North Star HQ 3D</strong>
+        <span>4-Tier Gated Agent Architecture</span>
+      </div>
+      <span id="mode-pill" class="mode-pill is-demo" role="status">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="mode-label">DEMO SHOWCASE</span>
+      </span>
+    </div>
+
+    <div class="kpi-strip" aria-label="Fleet telemetry summary">
+      <div class="kpi-chip">
+        <span class="kpi-label">Agents</span>
+        <span id="kpi-total" class="kpi-val">11</span>
+      </div>
+      <div class="kpi-chip kpi-emerald">
+        <span class="kpi-label">Active</span>
+        <span id="kpi-active" class="kpi-val">4</span>
+      </div>
+      <div class="kpi-chip">
+        <span class="kpi-label">Idle</span>
+        <span id="kpi-idle" class="kpi-val">7</span>
+      </div>
+      <div class="kpi-chip kpi-gate hide-md">
+        <span class="kpi-label">Gate</span>
+        <span id="kpi-gate" class="kpi-val">EXECUTOR != EVALUATOR</span>
+      </div>
+      <div class="kpi-chip kpi-amber">
+        <span class="kpi-label">Owner Approvals</span>
+        <span id="kpi-approvals" class="kpi-val">2</span>
+      </div>
+      <div class="kpi-chip hide-md">
+        <span id="kpi-calm" class="kpi-val">Host Calm · GPU 0% Idle</span>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <div class="rooms-dropdown">
+        <button id="rooms-btn" class="btn btn-accent" type="button">Rooms ▾</button>
+        <div id="rooms-menu" class="rooms-menu" role="menu" aria-label="Jump to room"></div>
+      </div>
+      <button id="overview-btn" class="btn" type="button">Overview</button>
+    </div>
+  </header>
+
+  <!-- Right slide-in room & agent inspection drawer -->
+  <aside id="detail-drawer" class="detail-drawer" aria-label="Room and agent details">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-tier" class="drawer-tier">TIER</div>
+        <h2 id="drawer-title" class="drawer-title">Room Details</h2>
+      </div>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close details">×</button>
+    </div>
+    <div class="drawer-body">
+      <p id="drawer-desc" class="drawer-desc"></p>
+      <div id="drawer-gate-box" class="drawer-gate-box"></div>
+      <div id="drawer-content"></div>
+    </div>
+    <div class="drawer-footer">
+      <button id="drawer-prev" class="btn" type="button">← Prev Wing</button>
+      <button id="drawer-reset" class="btn" type="button">Overview</button>
+      <button id="drawer-next" class="btn" type="button">Next Wing →</button>
+    </div>
+  </aside>
+
+  <!-- Bottom compact legend & camera hint -->
+  <footer class="hud-bottom">
+    <div class="legend-items">
+      <span class="legend-item"><span class="status-dot status-working"></span>Working</span>
+      <span class="legend-item"><span class="status-dot status-idle"></span>Idle / Done</span>
+      <span class="legend-item"><span class="status-dot status-awaiting_owner"></span>Owner Gate</span>
+      <span class="legend-item"><span class="status-dot status-fail"></span>Fail</span>
+    </div>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <span class="control-hint">Drag orbit · Scroll zoom · Right-drag pan · Click room or agent · Keys 1–6 / Esc</span>
+  </footer>
+
+  <div id="hover-tooltip" class="hover-tooltip" role="status"></div>
+
+  <!-- Graceful non-WebGL fallback -->
+  <section id="webgl-fallback" class="webgl-fallback" aria-label="2D architectural fallback">
+    <h2>North Star HQ — Architectural Fallback View</h2>
+    <p id="fallback-note" class="drawer-desc"></p>
+    <div id="fallback-grid" class="fallback-grid"></div>
+  </section>
+
+  <script type="module" src="./hq-scene.js"></script>
+</body>
+</html>
